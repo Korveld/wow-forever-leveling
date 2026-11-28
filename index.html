@@ -9,9 +9,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <title>План прокачки паладина-танка 44–60 • WoW Forever</title>
+    <script>
+      // Ставим тему до загрузки React, чтобы страница не мигала светлой темой
+      ;(function () {
+        var mode = 'system'
+        try {
+          mode = JSON.parse(localStorage.getItem('wowf-ui')).state.theme || 'system'
+        } catch (e) {}
+        var dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

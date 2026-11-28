@@ -1,6 +1,8 @@
+import type { Buff, BuffStatus, Day, DayStatus, PlanMeta, Priority, Rule, Tone } from './types.ts'
+
 // Данные перенесены из Google-таблицы «План прокачки паладина-танка (44–60 ур.) • WoW Forever»
 
-export const PLAN_META = {
+export const PLAN_META: PlanMeta = {
   title: 'План прокачки паладина-танка (44–60 ур.)',
   server: 'WoW Forever',
   subtitle:
@@ -15,15 +17,15 @@ export const PLAN_META = {
   dungeons: 9,
 }
 
-export const DAY_STATUSES = ['planned', 'active', 'done']
+export const DAY_STATUSES: readonly DayStatus[] = ['planned', 'active', 'done']
 
-export const DAY_STATUS_LABELS = {
+export const DAY_STATUS_LABELS: Record<DayStatus, string> = {
   planned: 'Запланировано',
   active: 'В работе',
   done: 'Выполнено',
 }
 
-export const DAYS = [
+export const DAYS: Day[] = [
   {
     id: 1,
     status: 'done',
@@ -177,7 +179,7 @@ export const DAYS = [
 ]
 
 // Статусы бонусов: tone задаёт цвет плашки
-export const BUFF_STATUSES = [
+export const BUFF_STATUSES: BuffStatus[] = [
   { id: 'ready', label: 'Готово / Активен', tone: 'green' },
   { id: 'prepared', label: 'Подготовлено', tone: 'green' },
   { id: 'watch', label: 'Постоянный контроль', tone: 'gold' },
@@ -185,7 +187,7 @@ export const BUFF_STATUSES = [
   { id: 'missing', label: 'Не готово', tone: 'red' },
 ]
 
-export const BUFFS = [
+export const BUFFS: Buff[] = [
   {
     id: 'sleeping-bag',
     category: 'Спальник',
@@ -212,7 +214,6 @@ export const BUFFS = [
     howTo:
       'Кулдаун 1 час. Ставить по откату перед входом в подземелье или перед зачисткой плотного лагеря мобов.',
     status: 'ready',
-    cooldownMin: 60,
   },
   {
     id: 'rested',
@@ -243,13 +244,13 @@ export const BUFFS = [
   },
 ]
 
-export const PRIORITY_TONES = {
+export const PRIORITY_TONES: Record<Priority, Tone> = {
   'Критический': 'gold',
   'Высокий': 'sand',
   'Средний': 'muted',
 }
 
-export const RULES = [
+export const RULES: Rule[] = [
   {
     id: 1,
     aspect: 'Прохождение данжей',
@@ -293,3 +294,5 @@ export const RULES = [
     priority: 'Критический',
   },
 ]
+
+export const TENT_COOLDOWN_MS = 60 * 60 * 1000

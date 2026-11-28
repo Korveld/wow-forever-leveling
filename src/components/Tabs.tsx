@@ -1,4 +1,5 @@
-import { useUiStore } from '../store/useUiStore.ts'
+import { useAtom } from 'jotai'
+import { tabAtom } from '../atoms/ui.ts'
 import type { Tab } from '../types.ts'
 
 const TABS: { id: Tab; label: string }[] = [
@@ -7,8 +8,7 @@ const TABS: { id: Tab; label: string }[] = [
 ]
 
 export function Tabs() {
-  const tab = useUiStore((s) => s.tab)
-  const setTab = useUiStore((s) => s.setTab)
+  const [tab, setTab] = useAtom(tabAtom)
 
   return (
     <nav className="tabs" role="tablist">

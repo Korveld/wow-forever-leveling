@@ -6,11 +6,12 @@ import { BuffsSection } from './components/buffs/BuffsSection.tsx'
 import { RulesSection } from './components/buffs/RulesSection.tsx'
 import { Footer } from './components/Footer.tsx'
 import { useApplyTheme } from './hooks/useApplyTheme.ts'
-import { useUiStore } from './store/useUiStore.ts'
+import { useAtomValue } from 'jotai'
+import { tabAtom } from './atoms/ui.ts'
 
 export default function App() {
   useApplyTheme()
-  const tab = useUiStore((s) => s.tab)
+  const tab = useAtomValue(tabAtom)
 
   return (
     <>

@@ -1,13 +1,15 @@
 import { useRef, type ChangeEvent } from 'react'
-import { getPlanData, usePlanStore, type PlanData } from '../store/usePlanStore.ts'
+import { useAtomValue, useSetAtom } from 'jotai'
+import { importPlanAtom, planAtom, resetPlanAtom, type PlanData } from '../atoms/plan.ts'
 
 export function Footer() {
   const fileRef = useRef<HTMLInputElement>(null)
-  const reset = usePlanStore((s) => s.reset)
-  const importData = usePlanStore((s) => s.importData)
+  const plan = useAtomValue(planAtom)
+  const reset = useSetAtom(resetPlanAtom)
+  const importData = useSetAtom(importPlanAtom)
 
   const exportJson = () => {
-    const blob = new Blob([JSON.stringify(getPlanData(), null, 2)], { type: 'application/json' })
+    const blob = new Blob([JSON.stringify(plan, null, 2)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
     a.download = 'wow-forever-plan-progress.json'

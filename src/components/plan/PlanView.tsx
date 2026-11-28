@@ -1,13 +1,13 @@
 import { DAYS } from '../../data.ts'
-import { usePlanStore } from '../../store/usePlanStore.ts'
-import { useUiStore } from '../../store/useUiStore.ts'
+import { useAtom, useAtomValue } from 'jotai'
+import { dayStatusAtom } from '../../atoms/plan.ts'
+import { hideDoneAtom } from '../../atoms/ui.ts'
 import { DayCard } from './DayCard.tsx'
 import { TotalsBar } from './TotalsBar.tsx'
 
 export function PlanView() {
-  const hideDone = useUiStore((s) => s.hideDone)
-  const setHideDone = useUiStore((s) => s.setHideDone)
-  const dayStatus = usePlanStore((s) => s.dayStatus)
+  const [hideDone, setHideDone] = useAtom(hideDoneAtom)
+  const dayStatus = useAtomValue(dayStatusAtom)
 
   const visibleDays = hideDone ? DAYS.filter((d) => dayStatus[d.id] !== 'done') : DAYS
 

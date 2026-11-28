@@ -1,10 +1,11 @@
 import { BUFF_STATUSES } from '../../data.ts'
-import { usePlanStore } from '../../store/usePlanStore.ts'
+import { useAtomValue, useSetAtom } from 'jotai'
+import { buffStatusAtom, setBuffStatusAtom } from '../../atoms/plan.ts'
 import type { Buff, BuffStatusId } from '../../types.ts'
 
 export function BuffCard({ buff }: { buff: Buff }) {
-  const statusId = usePlanStore((s) => s.buffStatus[buff.id] ?? buff.status)
-  const setBuffStatus = usePlanStore((s) => s.setBuffStatus)
+  const statusId = useAtomValue(buffStatusAtom)[buff.id] ?? buff.status
+  const setBuffStatus = useSetAtom(setBuffStatusAtom)
   const status = BUFF_STATUSES.find((s) => s.id === statusId) ?? BUFF_STATUSES[0]!
 
   return (

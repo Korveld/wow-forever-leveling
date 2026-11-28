@@ -1,14 +1,15 @@
 import { PLAN_META } from '../../data.ts'
-import { selectLevelPercent } from '../../lib/selectors.ts'
-import { usePlanStore } from '../../store/usePlanStore.ts'
+import { useAtomValue, useSetAtom } from 'jotai'
+import { levelPercentAtom } from '../../atoms/derived.ts'
+import { levelAtom, setLevelAtom, stepLevelAtom } from '../../atoms/plan.ts'
 import { ProgressBar } from '../ui/ProgressBar.tsx'
 import { StatCard } from './StatCard.tsx'
 
 export function LevelStat() {
-  const level = usePlanStore((s) => s.level)
-  const percent = usePlanStore(selectLevelPercent)
-  const setLevel = usePlanStore((s) => s.setLevel)
-  const stepLevel = usePlanStore((s) => s.stepLevel)
+  const level = useAtomValue(levelAtom)
+  const percent = useAtomValue(levelPercentAtom)
+  const setLevel = useSetAtom(setLevelAtom)
+  const stepLevel = useSetAtom(stepLevelAtom)
 
   return (
     <StatCard label="Текущий статус" className="stat-level">

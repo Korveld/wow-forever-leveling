@@ -1,12 +1,14 @@
 import { DAYS, DAY_STATUS_LABELS } from '../../data.ts'
-import { goToDay } from '../../lib/navigation.ts'
-import { selectDoneCount } from '../../lib/selectors.ts'
-import { usePlanStore } from '../../store/usePlanStore.ts'
+import { useAtomValue } from 'jotai'
+import { doneCountAtom } from '../../atoms/derived.ts'
+import { dayStatusAtom } from '../../atoms/plan.ts'
+import { useGoToDay } from '../../hooks/useGoToDay.ts'
 import { StatCard } from './StatCard.tsx'
 
 export function DaysProgressStat() {
-  const dayStatus = usePlanStore((s) => s.dayStatus)
-  const doneCount = usePlanStore(selectDoneCount)
+  const dayStatus = useAtomValue(dayStatusAtom)
+  const doneCount = useAtomValue(doneCountAtom)
+  const goToDay = useGoToDay()
 
   return (
     <StatCard label="Прогресс дней">

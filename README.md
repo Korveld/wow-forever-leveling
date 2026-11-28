@@ -6,7 +6,7 @@
 
 ## Стек
 
-React 19 • TypeScript • Vite • Zustand (с `persist` в `localStorage`) • SCSS
+React 19 • TypeScript • Vite • Jotai (`atomWithStorage` → `localStorage`) • SCSS
 
 ## Запуск
 
@@ -23,11 +23,15 @@ npm run build      # tsc + сборка в dist/
 src/
   data.ts                 данные плана (дни, бонусы, правила)
   types.ts                общие типы
-  store/
-    usePlanStore.ts       прогресс: уровень, статусы дней, задачи, заметки, палатка
-    useUiStore.ts         тема, вкладка, фильтр
-  lib/                    селекторы, форматирование, навигация
-  hooks/useApplyTheme.ts  применяет тему к <html data-theme>
+  atoms/
+    plan.ts               прогресс (уровень, дни, задачи, заметки, палатка) + атомы-действия
+    derived.ts            производные: активный день, «вы здесь», % уровня, счётчик дней
+    ui.ts                 тема, фильтр (сохраняются) и текущая вкладка
+    storage.ts            JSON-хранилище в localStorage (+ синхронизация вкладок)
+  hooks/
+    useApplyTheme.ts      применяет тему к <html data-theme>
+    useGoToDay.ts         переход к карточке дня
+  lib/format.ts           форматирование
   components/
     Header, ThemeToggle, Tabs, Footer
     stats/                карточки статуса сверху

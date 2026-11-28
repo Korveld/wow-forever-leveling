@@ -1,9 +1,10 @@
-import { taskKey, usePlanStore } from '../../store/usePlanStore.ts'
+import { useAtomValue, useSetAtom } from 'jotai'
+import { taskKey, tasksDoneAtom, toggleTaskAtom } from '../../atoms/plan.ts'
 import type { Day } from '../../types.ts'
 
 export function TaskList({ day }: { day: Day }) {
-  const tasksDone = usePlanStore((s) => s.tasksDone)
-  const toggleTask = usePlanStore((s) => s.toggleTask)
+  const tasksDone = useAtomValue(tasksDoneAtom)
+  const toggleTask = useSetAtom(toggleTaskAtom)
 
   const doneCount = day.tasks.filter((_, i) => tasksDone[taskKey(day.id, i)]).length
 

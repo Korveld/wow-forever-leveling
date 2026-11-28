@@ -1,11 +1,12 @@
 import { shortGoal } from '../../lib/format.ts'
-import { goToDay } from '../../lib/navigation.ts'
-import { selectActiveDay } from '../../lib/selectors.ts'
-import { usePlanStore } from '../../store/usePlanStore.ts'
+import { useAtomValue } from 'jotai'
+import { activeDayAtom } from '../../atoms/derived.ts'
+import { useGoToDay } from '../../hooks/useGoToDay.ts'
 import { StatCard } from './StatCard.tsx'
 
 export function ActiveGoalStat() {
-  const activeDay = usePlanStore(selectActiveDay)
+  const activeDay = useAtomValue(activeDayAtom)
+  const goToDay = useGoToDay()
 
   return (
     <StatCard label={`Активная цель${activeDay ? ` (день ${activeDay.id})` : ''}`}>

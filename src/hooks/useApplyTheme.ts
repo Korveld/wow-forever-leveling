@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { useUiStore } from '../store/useUiStore.ts'
+import { useAtomValue } from 'jotai'
+import { themeAtom } from '../atoms/ui.ts'
 
 const media = () => window.matchMedia('(prefers-color-scheme: dark)')
 
 /** Применяет выбранную тему к <html data-theme>; «system» следит за настройкой устройства */
 export function useApplyTheme() {
-  const mode = useUiStore((s) => s.theme)
+  const mode = useAtomValue(themeAtom)
   const [systemDark, setSystemDark] = useState(() => media().matches)
 
   useEffect(() => {

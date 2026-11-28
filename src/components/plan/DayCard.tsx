@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import { DAY_STATUS_LABELS } from '../../data.ts'
 import { fmtLevel } from '../../lib/format.ts'
-import { selectLevelDayId } from '../../lib/selectors.ts'
-import { usePlanStore } from '../../store/usePlanStore.ts'
+import { useAtomValue, useSetAtom } from 'jotai'
+import { levelDayIdAtom } from '../../atoms/derived.ts'
+import { completeDayAtom, cycleDayStatusAtom, dayStatusAtom, notesAtom } from '../../atoms/plan.ts'
 import type { Day } from '../../types.ts'
 import { DayNote } from './DayNote.tsx'
 import { TaskList } from './TaskList.tsx'
 
 export function DayCard({ day }: { day: Day }) {
-  const status = usePlanStore((s) => s.dayStatus[day.id] ?? 'planned')
-  const isHere = usePlanStore((s) => selectLevelDayId(s) === day.id)
-  const hasNote = usePlanStore((s) => Boolean(s.notes[day.id]))
-  const cycleDayStatus = usePlanStore((s) => s.cycleDayStatus)
-  const completeDay = usePlanStore((s) => s.completeDay)
+  const status = useAtomValue(dayStatusAtom)[day.id] ?? 'planned'
+  const isHere = useAtomValue(levelDayIdAtom) === day.id
+  const hasNote = Boolean(useAtomValue(notesAtom)[day.id])
+  const cycleDayStatus = useSetAtom(cycleDayStatusAtom)
+  const completeDay = useSetAtom(completeDayAtom)
   const [noteOpen, setNoteOpen] = useState(hasNote)
 
   return (

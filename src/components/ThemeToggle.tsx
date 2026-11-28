@@ -1,4 +1,5 @@
-import { useUiStore } from '../store/useUiStore.ts'
+import { useAtom } from 'jotai'
+import { themeAtom } from '../atoms/ui.ts'
 import type { ThemeMode } from '../types.ts'
 
 const OPTIONS: { mode: ThemeMode; icon: string; label: string }[] = [
@@ -8,8 +9,7 @@ const OPTIONS: { mode: ThemeMode; icon: string; label: string }[] = [
 ]
 
 export function ThemeToggle() {
-  const theme = useUiStore((s) => s.theme)
-  const setTheme = useUiStore((s) => s.setTheme)
+  const [theme, setTheme] = useAtom(themeAtom)
 
   return (
     <div className="theme-toggle" role="radiogroup" aria-label="Тема оформления">

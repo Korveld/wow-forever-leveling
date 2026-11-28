@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { TENT_COOLDOWN_MS } from '../../data.ts'
 import { formatCountdown } from '../../lib/format.ts'
-import { usePlanStore } from '../../store/usePlanStore.ts'
+import { useAtomValue, useSetAtom } from 'jotai'
+import { placeTentAtom, resetTentAtom, tentUsedAtAtom } from '../../atoms/plan.ts'
 import { StatCard } from './StatCard.tsx'
 
 export function TentTimer() {
-  const usedAt = usePlanStore((s) => s.tentUsedAt)
-  const placeTent = usePlanStore((s) => s.placeTent)
-  const resetTent = usePlanStore((s) => s.resetTent)
+  const usedAt = useAtomValue(tentUsedAtAtom)
+  const placeTent = useSetAtom(placeTentAtom)
+  const resetTent = useSetAtom(resetTentAtom)
   const [now, setNow] = useState(() => Date.now())
 
   const left = usedAt ? Math.max(0, usedAt + TENT_COOLDOWN_MS - now) : 0

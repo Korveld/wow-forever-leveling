@@ -1,8 +1,9 @@
-import { usePlanStore } from '../../store/usePlanStore.ts'
+import { useAtomValue, useSetAtom } from 'jotai'
+import { notesAtom, setNoteAtom } from '../../atoms/plan.ts'
 
 export function DayNote({ dayId }: { dayId: number }) {
-  const note = usePlanStore((s) => s.notes[dayId] ?? '')
-  const setNote = usePlanStore((s) => s.setNote)
+  const note = useAtomValue(notesAtom)[dayId] ?? ''
+  const setNote = useSetAtom(setNoteAtom)
 
   return (
     <textarea

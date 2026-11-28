@@ -1,9 +1,9 @@
 import { DAYS, PLAN_META } from '../../data.ts'
-import { selectDoneCount } from '../../lib/selectors.ts'
-import { usePlanStore } from '../../store/usePlanStore.ts'
+import { useAtomValue } from 'jotai'
+import { doneCountAtom } from '../../atoms/derived.ts'
 
 export function TotalsBar() {
-  const doneCount = usePlanStore(selectDoneCount)
+  const doneCount = useAtomValue(doneCountAtom)
 
   const items = [
     { label: 'Итого', value: `${doneCount} / ${DAYS.length} дн.` },

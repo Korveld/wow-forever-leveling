@@ -1,0 +1,20 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Заметка к дню
+.note {
+  margin: 0 14px 14px;
+  min-height: 70px;
+  resize: vertical;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: $radius-sm;
+  background: var(--input-bg);
+
+  // iOS зумит поля ввода со шрифтом < 16px
+  @include down(mobile) {
+    font-size: 16px;
+  }
+}

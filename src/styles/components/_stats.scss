@@ -1,0 +1,82 @@
+@use '../abstracts/mixins' as *;
+
+// Карточки статуса под шапкой
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: -1px;
+  padding-top: 16px;
+
+  @include down(tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.stat {
+  @include surface(var(--sand));
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  // На телефоне уровень и палатка — на всю ширину
+  @include down(mobile) {
+    &.stat-level {
+      grid-column: 1 / -1;
+    }
+
+    &.stat-tent {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+
+      .stat-label {
+        grid-column: 1 / -1;
+      }
+
+      button {
+        align-self: center;
+      }
+    }
+  }
+}
+
+.stat-label {
+  @include caps-label($spacing: 0.05em);
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+
+  @include down(mobile) {
+    font-size: 19px;
+  }
+
+  &.small {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  &.mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.ok {
+    color: var(--green-ink);
+  }
+}
+
+// Ссылка «Активная цель»
+.goal-link {
+  all: unset;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}

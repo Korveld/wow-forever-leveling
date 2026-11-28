@@ -6,7 +6,7 @@
 
 ## Стек
 
-React 19 • TypeScript • Vite • Zustand (с `persist` в `localStorage`)
+React 19 • TypeScript • Vite • Zustand (с `persist` в `localStorage`) • SCSS
 
 ## Запуск
 
@@ -33,7 +33,16 @@ src/
     stats/                карточки статуса сверху
     plan/                 карточки дней, чек-лист, заметки, итоги
     buffs/                бонусы к опыту и правила
+  styles/
+    main.scss             точка входа, порядок подключения
+    abstracts/            переменные ($breakpoints, радиусы, шрифты) и миксины
+    themes/               палитры светлой/тёмной темы → CSS-переменные
+    base/                 сброс и типографика
+    layout/               контейнер, шапка, подвал
+    components/           стили отдельных блоков (карточка дня, статы, табы, …)
 ```
+
+Цвета тем задаются в `src/styles/themes/_palettes.scss`: каждый ключ карты превращается в CSS-переменную `--<ключ>`. Брейкпоинты — через миксин `@include down(mobile)` / `down(tablet)`.
 
 ## Деплой
 

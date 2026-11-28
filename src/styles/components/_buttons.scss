@@ -1,0 +1,40 @@
+@use '../abstracts/variables' as *;
+
+// Основная кнопка
+.btn {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 0;
+  border-radius: $radius-sm;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+.btn.small,
+.link.small {
+  align-self: flex-start;
+  font-size: 12px;
+}
+
+// Кнопка-ссылка
+.link {
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &.danger {
+    color: var(--red-ink);
+  }
+}

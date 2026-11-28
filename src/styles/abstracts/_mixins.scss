@@ -1,0 +1,44 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+/// Медиа-запрос «до ширины»: @include down(mobile) { ... }
+@mixin down($name) {
+  $width: map.get($breakpoints, $name);
+  @if not $width {
+    @error "Неизвестный брейкпоинт `#{$name}`. Доступны: #{map.keys($breakpoints)}";
+  }
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+/// Мелкая подпись капсом (заголовки полей, лейблы карточек)
+@mixin caps-label($size: 11px, $spacing: 0.04em) {
+  font-size: $size;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: $spacing;
+  color: var(--accent);
+}
+
+/// Карточка-поверхность с рамкой и тенью
+@mixin surface($bg: var(--paper)) {
+  background: $bg;
+  border: 1px solid var(--line);
+  border-radius: $radius;
+  box-shadow: var(--shadow);
+}
+
+/// Цветная плашка: фон, текст и рамка из переменных темы
+@mixin tone($bg, $ink, $border) {
+  background: $bg;
+  color: $ink;
+  border-color: $border;
+}
+
+/// Сброс стилей кнопки до «голого» вида
+@mixin button-reset {
+  border: 0;
+  background: none;
+  padding: 0;
+}

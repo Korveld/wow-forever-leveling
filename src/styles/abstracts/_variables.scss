@@ -1,0 +1,17 @@
+// Брейкпоинты (max-width)
+$breakpoints: (
+  tablet: 900px,
+  mobile: 520px,
+);
+
+// Размеры
+$radius: 12px;
+$radius-sm: 8px;
+$radius-pill: 99px;
+
+$container-width: 1120px;
+$container-padding: 16px;
+
+// Шрифты
+$font-body: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-heading: Montserrat, Inter, system-ui, sans-serif;

@@ -1,0 +1,32 @@
+// Точка входа стилей. Порядок важен: темы → база → раскладка → компоненты.
+//
+// abstracts/  — переменные и миксины (не дают CSS сами по себе)
+// themes/     — палитры светлой и тёмной темы → CSS-переменные
+// base/       — сброс и типографика
+// layout/     — каркас страницы: контейнер, шапка, подвал
+// components/ — отдельные блоки интерфейса
+
+@use 'themes';
+
+@use 'base/reset';
+@use 'base/typography';
+
+@use 'layout/app';
+@use 'layout/header';
+
+@use 'components/theme-toggle';
+@use 'components/stats';
+@use 'components/level-input';
+@use 'components/progress';
+@use 'components/tabs';
+@use 'components/toolbar';
+@use 'components/day-card';
+@use 'components/status-pill';
+@use 'components/tasks';
+@use 'components/buttons';
+@use 'components/note';
+@use 'components/totals';
+@use 'components/cards';
+@use 'components/tones';
+
+@use 'layout/footer';

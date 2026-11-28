@@ -1,0 +1,24 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Статус дня: Запланировано / В работе / Выполнено
+.pill {
+  border: 1px solid transparent;
+  border-radius: $radius-pill;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &-done {
+    @include tone(var(--green), var(--green-ink), var(--green-border));
+  }
+
+  &-active {
+    @include tone(var(--gold), var(--gold-ink), var(--gold-border));
+  }
+
+  &-planned {
+    @include tone(var(--muted-bg), var(--ink-soft), var(--line));
+  }
+}

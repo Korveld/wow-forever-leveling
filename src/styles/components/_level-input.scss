@@ -1,0 +1,38 @@
+@use '../abstracts/variables' as *;
+
+// Поле уровня с кнопками −/+
+.level-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  input {
+    width: 64px;
+    font: inherit;
+    color: inherit;
+    background: var(--input-bg);
+    border: 1px solid var(--line);
+    border-radius: $radius-sm;
+    padding: 2px 6px;
+    text-align: center;
+  }
+
+  .of {
+    font-size: 16px;
+  }
+}
+
+.step {
+  width: 30px;
+  height: 30px;
+  border-radius: $radius-sm;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+
+  &:last-child {
+    margin-left: auto;
+  }
+}

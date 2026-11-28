@@ -1,0 +1,45 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Цветные плашки статуса бонуса и приоритета правила
+.tone {
+  border-radius: $radius-sm;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  flex: none;
+
+  &-green {
+    @include tone(var(--green), var(--green-ink), var(--green-border));
+  }
+
+  &-gold {
+    @include tone(var(--gold), var(--gold-ink), var(--gold-border));
+  }
+
+  &-sand {
+    @include tone(var(--sand), var(--accent-strong), var(--line));
+  }
+
+  &-muted {
+    @include tone(var(--muted-bg), var(--ink-soft), var(--line));
+    font-weight: 600;
+  }
+
+  &-red {
+    @include tone(var(--red), var(--red-ink), var(--red-border));
+  }
+}
+
+// Выпадающий список статуса бонуса
+select.tone {
+  font-family: inherit;
+  cursor: pointer;
+
+  // iOS зумит поля ввода со шрифтом < 16px
+  @include down(mobile) {
+    font-size: 16px;
+  }
+}

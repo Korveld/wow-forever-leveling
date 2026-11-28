@@ -1,0 +1,22 @@
+@use '../abstracts/variables' as *;
+
+// Заголовочный шрифт для крупных цифр, заголовков и плашек
+h1,
+h2,
+.stat-value,
+.day-num,
+.pill,
+.card-title,
+.tabs button {
+  font-family: $font-heading;
+}
+
+// Утилиты текста
+.strong {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-style: italic;
+}

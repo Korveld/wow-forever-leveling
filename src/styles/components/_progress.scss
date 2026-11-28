@@ -1,0 +1,42 @@
+@use '../abstracts/variables' as *;
+
+// Полоса прогресса уровня
+.bar {
+  height: 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+  border-radius: $radius-pill;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.3s ease;
+}
+
+// Сегменты «прогресс по дням» — по одному на день
+.segments {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 3px;
+}
+
+.seg {
+  padding: 0;
+  cursor: pointer;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+
+  &-done {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  &-active {
+    background: var(--gold);
+    border-color: var(--gold-border);
+  }
+}

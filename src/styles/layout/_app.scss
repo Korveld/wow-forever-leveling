@@ -1,0 +1,7 @@
+@use '../abstracts/variables' as *;
+
+.app {
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 0 $container-padding 48px;
+}

@@ -1,0 +1,28 @@
+@use '../abstracts/mixins' as *;
+
+// Панель над списком дней: фильтр + подсказка
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.check {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.hint {
+  font-style: italic;
+
+  @include down(mobile) {
+    display: none;
+  }
+}

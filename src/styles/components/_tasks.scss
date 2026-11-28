@@ -1,0 +1,27 @@
+// Чек-лист задач дня
+.tasks {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  label {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    cursor: pointer;
+
+    &.ticked span {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+    }
+  }
+
+  input {
+    margin-top: 4px;
+    accent-color: var(--accent);
+    flex: none;
+  }
+}

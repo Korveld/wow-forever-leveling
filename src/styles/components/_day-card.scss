@@ -1,0 +1,120 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Сетка карточек дней
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 12px;
+
+  @include down(mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Карточка дня
+.day {
+  @include surface;
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 16px;
+  overflow: hidden;
+
+  // Статусы
+  &-active {
+    border-color: var(--gold-border);
+    box-shadow:
+      0 0 0 2px var(--gold),
+      var(--shadow);
+  }
+
+  &-done {
+    background: var(--done-surface);
+
+    .day-body {
+      opacity: 0.75;
+    }
+  }
+
+  // День, в котором сейчас текущий уровень
+  &.here .day-head {
+    background: var(--gold-soft);
+  }
+}
+
+.day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--sand-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.day-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.day-num {
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.day-levels {
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.here-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 1px 7px;
+  border-radius: $radius-pill;
+}
+
+.day-body {
+  padding: 12px 14px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.field-label {
+  @include caps-label;
+  margin-bottom: 2px;
+}
+
+.count {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.day-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 12px;
+}
+
+.time {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.day-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}

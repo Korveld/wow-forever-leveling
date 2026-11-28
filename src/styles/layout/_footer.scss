@@ -1,0 +1,20 @@
+.footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+
+  p {
+    margin: 0;
+  }
+}
+
+.footer-actions {
+  display: flex;
+  gap: 12px;
+}

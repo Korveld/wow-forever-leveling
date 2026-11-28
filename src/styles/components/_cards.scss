@@ -1,0 +1,74 @@
+@use '../abstracts/mixins' as *;
+
+// Разделы «Бонусы к опыту» и «Правила»
+.block {
+  margin-bottom: 28px;
+
+  h2 {
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 4px;
+
+    + .cards {
+      margin-top: 12px;
+    }
+  }
+}
+
+.block-sub {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+
+  @include down(mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Карточка бонуса / правила
+.card {
+  @include surface;
+  padding: 14px;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+
+  @include down(mobile) {
+    flex-direction: column;
+  }
+}
+
+.card-cat {
+  @include caps-label;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.card-effect {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--accent-strong);
+  font-size: 14px;
+}
+
+.card-text {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-body);
+}

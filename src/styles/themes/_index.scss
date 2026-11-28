@@ -1,0 +1,26 @@
+@use '../abstracts/variables' as *;
+@use 'palettes';
+
+@mixin emit-palette($palette) {
+  @each $name, $value in $palette {
+    --#{$name}: #{$value};
+  }
+}
+
+:root {
+  --radius: #{$radius};
+  --font-heading: #{$font-heading};
+}
+
+// Светлая тема (по умолчанию)
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  @include emit-palette(palettes.$light);
+}
+
+// Тёмная тема — атрибут ставит скрипт в index.html и хук useApplyTheme
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  @include emit-palette(palettes.$dark);
+}

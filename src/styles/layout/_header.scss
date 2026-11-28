@@ -1,0 +1,56 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Шапка с градиентом на всю ширину
+.hero {
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-mid) 60%, var(--hero-to));
+  color: #fff;
+  padding: 28px $container-padding 26px;
+  border-bottom: 3px solid var(--gold);
+
+  h1 {
+    margin: 10px 0 6px;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+
+    @include down(mobile) {
+      font-size: 21px;
+    }
+  }
+}
+
+.hero-inner {
+  max-width: $container-width - 2 * $container-padding;
+  margin: 0 auto;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgb(255 255 255 / 14%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  padding: 3px 10px;
+  border-radius: $radius-pill;
+}
+
+.hero-sub {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 14px;
+
+  @include down(mobile) {
+    font-size: 13px;
+  }
+}
